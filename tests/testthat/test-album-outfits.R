@@ -176,6 +176,11 @@ test_that("theme element leaves other labels blank", {
   expect_equal(n_images, 2)
 })
 
+test_that("theme element draws nothing without labels", {
+  grob <- ggplot2::element_grob(element_album_outfit(), label = NULL)
+  expect_s3_class(grob, "zeroGrob")
+})
+
 test_that("theme element keeps its settings", {
   element <- element_album_outfit(color = "b/w", angle = 45, size = 2)
   expect_s3_class(element, "ggpath::element_path")
