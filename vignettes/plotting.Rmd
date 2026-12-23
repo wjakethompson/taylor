@@ -194,7 +194,7 @@ We can also change the justification.
 Setting `vjust = 0` puts the feet, rather than the center, of each image at the specified location, so that the outfits can stand on top of a bar.
 
 ```{r outfit-bars, warning = FALSE, fig.asp = 0.8, fig.alt = "A bar graph with the album on the x-axis and the Metacritic rating on the y-axis. Each bar is filled with a color inspired by the album cover, and an illustration of an outfit from that album is standing on top of each bar."}
-ggplot(user_ratings, aes(x = album_name, y = metacritic_score)) +
+ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
   geom_col(aes(fill = album_name), show.legend = FALSE) +
   geom_album_outfits(aes(album = album_name), vjust = 0) +
   scale_fill_albums() +
@@ -208,7 +208,7 @@ Second, `element_album_outfit()` replaces album names with outfits when used in 
 This works for axis labels and facet labels.
 
 ```{r outfit-axis, warning = FALSE, fig.asp = 0.8, fig.alt = "A bar graph with the album on the x-axis and the Metacritic rating on the y-axis. Each bar is filled with a color inspired by the album cover. The names of the albums on the x-axis have been replaced by an illustration of an outfit from each album."}
-ggplot(user_ratings, aes(x = album_name, y = metacritic_score)) +
+ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
   geom_col(aes(fill = album_name), show.legend = FALSE) +
   scale_fill_albums() +
   labs(x = NULL, y = "Metacritic Rating") +
