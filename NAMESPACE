@@ -10,11 +10,15 @@ S3method(vec_ptype2,taylor_color_palette.character)
 S3method(vec_ptype2,taylor_color_palette.taylor_color_palette)
 S3method(vec_ptype_abbr,taylor_color_palette)
 S3method(vec_ptype_full,taylor_color_palette)
+export(GeomAlbumOutfit)
 export(album_compare)
 export(album_levels)
+export(album_outfit)
 export(album_palettes)
 export(analyze_rhymes)
 export(color_palette)
+export(element_album_outfit)
+export(geom_album_outfits)
 export(get_reccobeats_audio_features)
 export(get_soundstat_api_key)
 export(get_soundstat_audio_features)
@@ -41,7 +45,10 @@ export(taylor_sitrep)
 export(title_case)
 export(translate_bracelet)
 import(vctrs)
-importFrom(ggplot2,waiver)
+importFrom(ggplot2,
+  element_grob,
+  waiver
+)
 importFrom(lifecycle,
   deprecate_soft,
   deprecate_warn,

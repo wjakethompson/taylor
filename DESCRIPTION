@@ -12,7 +12,8 @@ Description: A comprehensive resource for data on Taylor Swift songs. Data
     palettes inspired by Taylor Swift's album covers.
 License: MIT + file LICENSE
 Copyright: See inst/COPYRIGHTS for the copyright holders of the CMU
-    Pronouncing Dictionary and Raplyzer.
+    Pronouncing Dictionary and Raplyzer, and for details on the album
+    outfit images.
 URL: https://taylor.wjakethompson.com,
     https://github.com/wjakethompson/taylor
 BugReports: https://github.com/wjakethompson/taylor/issues
@@ -23,12 +24,15 @@ Imports:
     cli,
     dplyr,
     english,
-    ggplot2,
+    ggpath (>= 1.1.2),
+    ggplot2 (>= 4.0.0),
     glue,
+    grid,
     httr2,
     lifecycle,
     methods,
     rlang,
+    S7 (>= 0.2.2),
     scales,
     tibble,
     tidyr,
