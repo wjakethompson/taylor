@@ -16,6 +16,22 @@
   converted to words with the english package (e.g., “22” becomes
   “twenty two”).
 
+- New
+  [`geom_album_outfits()`](https://taylor.wjakethompson.com/dev/reference/geom_album_outfits.md)
+  and
+  [`element_album_outfit()`](https://taylor.wjakethompson.com/dev/reference/element_album_outfit.md)
+  add images of an outfit from each album to plots made with ggplot2.
+  Use
+  [`geom_album_outfits()`](https://taylor.wjakethompson.com/dev/reference/geom_album_outfits.md)
+  to draw outfits in place of points, and
+  [`element_album_outfit()`](https://taylor.wjakethompson.com/dev/reference/element_album_outfit.md)
+  to use outfits as axis or facet labels. The images can also be used
+  outside of ggplot2 with
+  [`album_outfit()`](https://taylor.wjakethompson.com/dev/reference/album_outfit.md),
+  which returns the file path or URL for an album’s image.
+
+- taylor now requires ggplot2 4.0.0 or later.
+
 - [`get_soundstat_audio_features()`](https://taylor.wjakethompson.com/dev/reference/get_soundstat_audio_features.md)
   no longer errors when SoundStat returns `null` for an audio feature;
   missing features are now returned as `NA`.

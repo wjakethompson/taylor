@@ -40,18 +40,5 @@ Other API access:
 ``` r
 # 1989 (Taylor's Version)
 get_spotify_album_tracks(album_id = "1o59UpKw81iHR0HPiSkJR0")
-#> # A tibble: 22 × 2
-#>    track_name                                    track_uri             
-#>    <chr>                                         <chr>                 
-#>  1 Welcome To New York (Taylor's Version)        4WUepByoeqcedHoYhSNHRt
-#>  2 Blank Space (Taylor's Version)                0108kcWLnn2HlH2kedi1gn
-#>  3 Style (Taylor's Version)                      3Vpk1hfMAQme8VJ0SNRSkd
-#>  4 Out Of The Woods (Taylor's Version)           1OcSfkeCg9hRC2sFKB4IMJ
-#>  5 All You Had To Do Was Stay (Taylor's Version) 2k0ZEeAqzvYMcx9Qt5aClQ
-#>  6 Shake It Off (Taylor's Version)               50yNTF0Od55qnHLxYsA5Pw
-#>  7 I Wish You Would (Taylor's Version)           3FxJDucHWdw6caWTKO5b23
-#>  8 Bad Blood (Taylor's Version)                  7oZONwFiFIErZcXAtTu7FY
-#>  9 Wildest Dreams (Taylor's Version)             27exgla7YBw9DUNNcTIpjy
-#> 10 How You Get The Girl (Taylor's Version)       733OhaXQIHY7BKtY3vnSkn
-#> # ℹ 12 more rows
+#> Error in httr2::req_perform(httr2::req_retry(httr2::req_auth_bearer_token(httr2::req_url_path_append(httr2::req_url_path_append(httr2::req_url_path_append(httr2::request("https://api.spotify.com/v1"),     "albums"), album_id), "tracks?limit=50"), spotify_token$access_token),     max_tries = 10)): HTTP 403 Forbidden.
 ```

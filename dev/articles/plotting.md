@@ -297,3 +297,96 @@ bar is filled with a color. The colors for each bar a based on the ablum
 cover. On y-axis, evermore, folklore, and repuation, have been spelled
 in title case, rather than lower case, resulting in no bar showing for
 these albums.](plotting_files/figure-html/unnamed-chunk-13-1.png)
+
+## Album outfits
+
+Color isn’t the only way to represent an album. taylor also includes an
+image of an outfit for each album, which can be added to plots in two
+ways.
+
+First,
+[`geom_album_outfits()`](https://taylor.wjakethompson.com/dev/reference/geom_album_outfits.md)
+draws the outfits in place of points. Use the `album` aesthetic to
+specify which outfit should be drawn. For example, we can compare the
+Metacritic ratings from critics and users.
+
+``` r
+
+user_ratings <- metacritic |>
+  filter(!is.na(user_score))
+
+ggplot(user_ratings, aes(x = metacritic_score, y = user_score)) +
+  geom_album_outfits(aes(album = album_name), height = 0.2) +
+  scale_x_continuous(expand = expansion(add = 3)) +
+  scale_y_continuous(expand = expansion(add = 0.15)) +
+  labs(x = "Metacritic Rating", y = "User Rating") +
+  theme_minimal()
+```
+
+![A scatter plot with the critic rating on the x-axis and the user
+rating on the y-axis. Each album is represented by an illustration of an
+outfit from that album. folklore and Red (Taylor's Version) are among
+the highest rated albums by both critics and
+users.](plotting_files/figure-html/outfit-geom-1.png)
+
+The size of the images is controlled by `height`, which is the
+proportion of the plot’s height that each image should take up. We can
+also change the justification. Setting `vjust = 0` puts the feet, rather
+than the center, of each image at the specified location, so that the
+outfits can stand on top of a bar.
+
+``` r
+
+ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
+  geom_col(aes(fill = album_name), show.legend = FALSE) +
+  geom_album_outfits(aes(album = album_name), vjust = 0) +
+  scale_fill_albums() +
+  scale_x_discrete(labels = NULL) +
+  expand_limits(y = 115) +
+  labs(x = NULL, y = "Metacritic Rating") +
+  theme_minimal()
+```
+
+![A bar graph with the album on the x-axis and the Metacritic rating on
+the y-axis. Each bar is filled with a color inspired by the album cover,
+and an illustration of an outfit from that album is standing on top of
+each bar.](plotting_files/figure-html/outfit-bars-1.png)
+
+Second,
+[`element_album_outfit()`](https://taylor.wjakethompson.com/dev/reference/element_album_outfit.md)
+replaces album names with outfits when used in
+[`ggplot2::theme()`](https://ggplot2.tidyverse.org/reference/theme.html).
+This works for axis labels and facet labels.
+
+``` r
+
+ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
+  geom_col(aes(fill = album_name), show.legend = FALSE) +
+  scale_fill_albums() +
+  labs(x = NULL, y = "Metacritic Rating") +
+  theme_minimal() +
+  theme(axis.text.x.bottom = element_album_outfit(size = 1.5))
+```
+
+![A bar graph with the album on the x-axis and the Metacritic rating on
+the y-axis. Each bar is filled with a color inspired by the album cover.
+The names of the albums on the x-axis have been replaced by an
+illustration of an outfit from each
+album.](plotting_files/figure-html/outfit-axis-1.png)
+
+As with the color scales, common alternatives for the album names will
+also work.
+
+Finally,
+[`album_outfit()`](https://taylor.wjakethompson.com/dev/reference/album_outfit.md)
+returns the location of an image, so that outfits can be used outside of
+ggplot2. By default, this is a file that is installed with the package.
+Use `type = "url"` for the web address of a larger version, which is
+useful for HTML documents and tables.
+
+``` r
+
+album_outfit(c("Lover", "TTPD"), type = "url")
+#> [1] "https://raw.githubusercontent.com/wjakethompson/taylor/main/data-raw/album-outfits/lover.png"         
+#> [2] "https://raw.githubusercontent.com/wjakethompson/taylor/main/data-raw/album-outfits/tortured_poets.png"
+```

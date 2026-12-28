@@ -50,8 +50,5 @@ Other API access:
 ``` r
 # So High School
 get_spotify_track_info(track_id = "7Mts0OfPorF4iwOomvfqn1")
-#> # A tibble: 1 × 5
-#>   artist       featuring spotify_album                      duration_ms explicit
-#>   <chr>        <chr>     <chr>                                    <int> <lgl>   
-#> 1 Taylor Swift NA        THE TORTURED POETS DEPARTMENT: TH…      228800 FALSE   
+#> Error in httr2::req_perform(api_call): HTTP 403 Forbidden.
 ```
