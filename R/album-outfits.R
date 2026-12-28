@@ -28,7 +28,7 @@ album_outfit_url <- paste0(
 #' @return A character vector the same length as `album`. Albums that do not
 #'   have an image are `NA`, with a warning.
 #' @seealso [geom_album_outfits()] and [element_album_outfit()] for adding the
-#'   images to a plot.
+#'   images to a plot, and [gt_album_outfits()] for adding them to a table.
 #' @export
 #' @examples
 #' album_outfit("Lover")

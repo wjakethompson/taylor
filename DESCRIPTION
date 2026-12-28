@@ -39,6 +39,7 @@ Imports:
     vctrs
 Suggests: 
     bookdown,
+    gt,
     knitr,
     patchwork,
     rmarkdown,

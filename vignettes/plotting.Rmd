@@ -218,9 +218,30 @@ ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
 
 As with the color scales, common alternatives for the album names will also work.
 
-Finally, `album_outfit()` returns the location of an image, so that outfits can be used outside of ggplot2.
+Outfits can also be used in tables made with [gt](https://gt.rstudio.com).
+Use `gt_album_outfits()` to replace the album names in a column with outfits.
+Here, we'll look at the three albums with the highest ratings from critics.
+
+```{r outfit-table}
+library(gt)
+
+metacritic |>
+  slice_max(metacritic_score, n = 3) |>
+  mutate(outfit = album_name, .before = 1) |>
+  select(outfit, album_name, metacritic_score) |>
+  gt() |>
+  gt_album_outfits(columns = outfit) |>
+  cols_align("left", columns = album_name) |>
+  cols_label(
+    outfit = "",
+    album_name = "Album",
+    metacritic_score = "Metacritic Rating"
+  )
+```
+
+Finally, `album_outfit()` returns the location of an image, so that outfits can be used anywhere else.
 By default, this is a file that is installed with the package.
-Use `type = "url"` for the web address of a larger version, which is useful for HTML documents and tables.
+Use `type = "url"` for the web address of a larger version, which is useful for HTML documents.
 
 ```{r outfit-url}
 album_outfit(c("Lover", "TTPD"), type = "url")

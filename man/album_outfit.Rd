@@ -40,5 +40,5 @@ album_outfit(c("evermore", "TTPD", "Red (Taylor's Version)"), type = "url")
 }
 \seealso{
 \code{\link[=geom_album_outfits]{geom_album_outfits()}} and \code{\link[=element_album_outfit]{element_album_outfit()}} for adding the
-images to a plot.
+images to a plot, and \code{\link[=gt_album_outfits]{gt_album_outfits()}} for adding them to a table.
 }

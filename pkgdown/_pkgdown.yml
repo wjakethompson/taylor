@@ -48,14 +48,16 @@ reference:
     For example usage, see `vignette("plotting")`.
   contents:
   - starts_with("scale_")
-- subtitle: "ggplot2 images"
+- subtitle: "Album outfits"
   desc: >
     Add images of an outfit from each of Taylor Swift's albums to plots made
-    with ggplot2, either in place of points or as axis and facet labels.
+    with ggplot2, either in place of points or as axis and facet labels, or to
+    tables made with gt.
     For example usage, see `vignette("plotting")`.
   contents:
   - geom_album_outfits
   - element_album_outfit
+  - gt_album_outfits
   - album_outfit
 
 - title: Helpers

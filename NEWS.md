@@ -16,6 +16,9 @@
   or facet labels. The images can also be used outside of ggplot2 with
   `album_outfit()`, which returns the file path or URL for an album's image.
 
+* New `gt_album_outfits()` replaces album names with outfits in tables made with
+  the gt package.
+
 * taylor now requires ggplot2 4.0.0 or later.
 
 * `get_soundstat_audio_features()` no longer errors when SoundStat returns
