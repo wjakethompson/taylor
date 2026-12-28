@@ -10,6 +10,14 @@
   lyrics are converted to words with the english package (e.g., "22" becomes
   "twenty two").
 
+* New `geom_album_outfits()` and `element_album_outfit()` add images of an outfit
+  from each album to plots made with ggplot2. Use `geom_album_outfits()` to draw
+  outfits in place of points, and `element_album_outfit()` to use outfits as axis
+  or facet labels. The images can also be used outside of ggplot2 with
+  `album_outfit()`, which returns the file path or URL for an album's image.
+
+* taylor now requires ggplot2 4.0.0 or later.
+
 * `get_soundstat_audio_features()` no longer errors when SoundStat returns
   `null` for an audio feature; missing features are now returned as `NA`.
 

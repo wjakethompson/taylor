@@ -70,3 +70,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+================================================================================
+Album outfit images
+================================================================================
+
+The images in inst/album-outfits/ are illustrations of outfits worn by Taylor
+Swift. They were created by W. Jake Thompson with the assistance of generative
+AI, using photographs as a reference. See data-raw/album-outfits.R for how the
+images were prepared for the package.
+
+The images are unofficial, and are not affiliated with or endorsed by Taylor
+Swift.

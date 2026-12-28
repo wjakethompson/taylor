@@ -31,6 +31,7 @@ TMZ
 TTPD
 YYYY
 Yankovic's
+behaviour
 cli
 cmudict
 codecov
@@ -42,8 +43,10 @@ danceable
 deja
 eSpeak
 english
+geoms
 ggplot
 ggplots
+ggproto
 lifecycle
 metacritic
 pkgdown
