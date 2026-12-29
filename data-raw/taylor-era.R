@@ -1,11 +1,11 @@
-# Export the outfit illustration for each album. The originals are maintained in
+# Export the image that represents each era. The originals are maintained in
 # the (private) taylor-logo repository, which is expected to be cloned alongside
 # this one. This script creates two copies of each image:
-#   * data-raw/album-outfits/: full size. These are served from GitHub, and
-#     released versions of the package link to them (see `album_outfit_url` in
-#     R/album-outfits.R), so do not move or rename the files.
-#   * inst/album-outfits/: a smaller version, used by `geom_album_outfits()` and
-#     `element_album_outfit()`.
+#   * data-raw/taylor-era/: full size. These are served from GitHub, and
+#     released versions of the package link to them (see `taylor_era_url` in
+#     R/taylor-era.R), so do not move or rename the files.
+#   * inst/taylor-era/: a smaller version, used by `geom_taylor_era()` and
+#     `element_taylor_era()`.
 #
 # To add an album, save the new image in taylor-logo, add the album to
 # `album_levels`, `album_palettes`, and `album_compare`, and rerun this script.
@@ -20,8 +20,8 @@ original_dir <- file.path(
   "05-final",
   "full-size"
 )
-hosted_dir <- file.path("data-raw", "album-outfits")
-bundled_dir <- file.path("inst", "album-outfits")
+hosted_dir <- file.path("data-raw", "taylor-era")
+bundled_dir <- file.path("inst", "taylor-era")
 
 # All images share the same canvas, with the figure centered and standing on the
 # bottom edge. This keeps the figures at a consistent scale when plotted.

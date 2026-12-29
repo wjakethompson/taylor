@@ -1,7 +1,7 @@
-#' Plot album outfits
+#' Plot Taylor Swift's eras
 #'
-#' Use `geom_album_outfits()` to draw an outfit from each of Taylor Swift's
-#' albums in place of points.
+#' Use `geom_taylor_era()` to draw an image that represents the era for each of
+#' Taylor Swift's albums in place of points.
 #'
 #' @inheritParams ggplot2::geom_point
 #' @param ... Other arguments passed on to [ggplot2::layer()]. These are often
@@ -9,12 +9,12 @@
 #'   See the "Aesthetics" section for the available options.
 #'
 #' @section Aesthetics:
-#' `geom_album_outfits()` understands the following aesthetics. Required
+#' `geom_taylor_era()` understands the following aesthetics. Required
 #' aesthetics are in bold.
 #'
 #' * **`x`**: The x-coordinate.
 #' * **`y`**: The y-coordinate.
-#' * **`album`**: The album name. See [album_outfit()] for accepted names.
+#' * **`album`**: The album name. See [taylor_era_image()] for accepted names.
 #'   Albums without an image are not drawn, with a warning.
 #' * `height = 0.2`: The height of the image, as a proportion of the panel
 #'   height.
@@ -30,31 +30,32 @@
 #'   silhouette. Use `"b/w"` for a black and white image.
 #'
 #' If `colour` is mapped for the entire plot, i.e., in [ggplot2::ggplot()], then
-#' `geom_album_outfits()` will also use that mapping and draw silhouettes. To
+#' `geom_taylor_era()` will also use that mapping and draw silhouettes. To
 #' avoid this, only map `colour` in the layers where it's needed.
 #'
 #' @return A [ggplot2::layer()] that can be added to a plot created with
 #'   [ggplot2::ggplot()].
-#' @seealso [element_album_outfit()] to use outfits as axis or facet labels.
+#' @seealso [element_taylor_era()] to use the images as axis or facet
+#'   labels.
 #' @export
 #' @examplesIf interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")
 #' library(ggplot2)
 #' studio <- subset(taylor_albums, !is.na(user_score))
 #'
 #' ggplot(studio, aes(x = metacritic_score, y = user_score)) +
-#'   geom_album_outfits(aes(album = album_name))
+#'   geom_taylor_era(aes(album = album_name))
 #'
 #' # change the size and transparency
 #' ggplot(studio, aes(x = metacritic_score, y = user_score)) +
-#'   geom_album_outfits(aes(album = album_name), height = 0.3, alpha = 0.7)
+#'   geom_taylor_era(aes(album = album_name), height = 0.3, alpha = 0.7)
 #'
-#' # stand the outfits on top of each bar
+#' # stand the images on top of each bar
 #' ggplot(studio, aes(x = album_name, y = metacritic_score)) +
 #'   geom_col(aes(fill = album_name), show.legend = FALSE) +
-#'   geom_album_outfits(aes(album = album_name), vjust = 0) +
+#'   geom_taylor_era(aes(album = album_name), vjust = 0) +
 #'   scale_fill_albums() +
 #'   expand_limits(y = 120)
-geom_album_outfits <- function(
+geom_taylor_era <- function(
   mapping = NULL,
   data = NULL,
   stat = "identity",
@@ -68,7 +69,7 @@ geom_album_outfits <- function(
     data = data,
     mapping = mapping,
     stat = stat,
-    geom = GeomAlbumOutfit,
+    geom = GeomTaylorEra,
     position = position,
     show.legend = show.legend,
     inherit.aes = inherit.aes,
@@ -76,12 +77,12 @@ geom_album_outfits <- function(
   )
 }
 
-#' @rdname geom_album_outfits
+#' @rdname geom_taylor_era
 #' @format NULL
 #' @usage NULL
 #' @export
-GeomAlbumOutfit <- ggplot2::ggproto(
-  "GeomAlbumOutfit",
+GeomTaylorEra <- ggplot2::ggproto(
+  "GeomTaylorEra",
   ggpath::GeomFromPath,
   required_aes = c("x", "y", "album"),
   default_aes = ggplot2::aes(
@@ -94,7 +95,7 @@ GeomAlbumOutfit <- ggplot2::ggproto(
     height = 0.2
   ),
   draw_panel = function(self, data, panel_params, coord, na.rm = FALSE) {
-    data$path <- album_outfit(data$album)
+    data$path <- taylor_era_image(data$album)
     data <- data[!is.na(data$path), , drop = FALSE]
 
     ggplot2::ggproto_parent(ggpath::GeomFromPath, self)$draw_panel(
@@ -106,18 +107,19 @@ GeomAlbumOutfit <- ggplot2::ggproto(
   }
 )
 
-#' Use album outfits as plot labels
+#' Use Taylor Swift's eras as plot labels
 #'
-#' A theme element that replaces the name of an album with an image of an outfit
-#' from that album. Use `element_album_outfit()` in [ggplot2::theme()] anywhere
+#' A theme element that replaces the name of an album with an image that
+#' represents its era. Use `element_taylor_era()` in [ggplot2::theme()] anywhere
 #' that [ggplot2::element_text()] can be used, such as axis text or facet
 #' labels.
 #'
 #' @inheritParams ggpath::element_path
 #'
 #' @details
-#' Labels are matched to albums using the names accepted by [album_outfit()].
-#' Labels that do not match an album are left blank, with a warning.
+#' Labels are matched to albums using the names accepted by
+#' [taylor_era_image()]. Labels that do not match an album are left blank, with
+#' a warning.
 #'
 #' For the axes, `size` is the height of the images on the x-axis, and the width
 #' of the images on the y-axis. The images are about 1.4 times as tall as they
@@ -129,7 +131,7 @@ GeomAlbumOutfit <- ggplot2::ggproto(
 #' and `axis.text.y.left`, rather than `axis.text.x` and `axis.text.y`).
 #'
 #' @return An S7 object of class `element`.
-#' @seealso [geom_album_outfits()] to use outfits in place of points.
+#' @seealso [geom_taylor_era()] to use the images in place of points.
 #' @export
 #' @examplesIf interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")
 #' library(ggplot2)
@@ -140,13 +142,13 @@ GeomAlbumOutfit <- ggplot2::ggproto(
 #'   geom_col(aes(fill = album_name), show.legend = FALSE) +
 #'   scale_fill_albums()
 #'
-#' p + theme(axis.text.x.bottom = element_album_outfit(size = 2))
+#' p + theme(axis.text.x.bottom = element_taylor_era(size = 2))
 #'
 #' # sizes in centimeters by default, but any unit can be used
 #' p +
-#'   theme(axis.text.x.bottom = element_album_outfit(size = unit(0.5, "in")))
-element_album_outfit <- S7::new_class(
-  "element_album_outfit",
+#'   theme(axis.text.x.bottom = element_taylor_era(size = unit(0.5, "in")))
+element_taylor_era <- S7::new_class(
+  "element_taylor_era",
   parent = ggpath::element_path,
   # An explicit constructor ensures the arguments are the same for all versions
   # of S7
@@ -173,7 +175,7 @@ element_album_outfit <- S7::new_class(
   }
 )
 
-S7::method(element_grob, element_album_outfit) <- function(
+S7::method(element_grob, element_taylor_era) <- function(
   element,
   label = "",
   x = NULL,
@@ -185,7 +187,7 @@ S7::method(element_grob, element_album_outfit) <- function(
   }
 
   # ggpath draws an empty grob for `NULL` paths
-  paths <- lapply(album_outfit(label), function(path) {
+  paths <- lapply(taylor_era_image(label), function(path) {
     if (is.na(path)) NULL else path
   })
 

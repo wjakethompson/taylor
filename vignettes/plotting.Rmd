@@ -168,21 +168,22 @@ ggplot(alt_names, aes(x = metacritic_score, y = album_name)) +
 ```
 
 
-## Album outfits
+## Eras
 
 Color isn't the only way to represent an album.
-taylor also includes an image of an outfit for each album, which can be added to plots in two ways.
+taylor also includes an image that represents the era for each album, which can be added to plots in two ways.
+Each image is an illustration of an outfit from that era.
 
-First, `geom_album_outfits()` draws the outfits in place of points.
-Use the `album` aesthetic to specify which outfit should be drawn.
+First, `geom_taylor_era()` draws the images in place of points.
+Use the `album` aesthetic to specify which era should be drawn.
 For example, we can compare the Metacritic ratings from critics and users.
 
-```{r outfit-geom, warning = FALSE, fig.asp = 0.8, fig.alt = "A scatter plot with the critic rating on the x-axis and the user rating on the y-axis. Each album is represented by an illustration of an outfit from that album. folklore and Red (Taylor's Version) are among the highest rated albums by both critics and users."}
+```{r era-geom, warning = FALSE, fig.asp = 0.8, fig.alt = "A scatter plot with the critic rating on the x-axis and the user rating on the y-axis. Each album is represented by an illustration of an outfit from that album. folklore and Red (Taylor's Version) are among the highest rated albums by both critics and users."}
 user_ratings <- metacritic |>
   filter(!is.na(user_score))
 
 ggplot(user_ratings, aes(x = metacritic_score, y = user_score)) +
-  geom_album_outfits(aes(album = album_name), height = 0.2) +
+  geom_taylor_era(aes(album = album_name), height = 0.2) +
   scale_x_continuous(expand = expansion(add = 3)) +
   scale_y_continuous(expand = expansion(add = 0.15)) +
   labs(x = "Metacritic Rating", y = "User Rating") +
@@ -191,12 +192,12 @@ ggplot(user_ratings, aes(x = metacritic_score, y = user_score)) +
 
 The size of the images is controlled by `height`, which is the proportion of the plot's height that each image should take up.
 We can also change the justification.
-Setting `vjust = 0` puts the feet, rather than the center, of each image at the specified location, so that the outfits can stand on top of a bar.
+Setting `vjust = 0` puts the feet, rather than the center, of each image at the specified location, so that the images can stand on top of a bar.
 
-```{r outfit-bars, warning = FALSE, fig.asp = 0.8, fig.alt = "A bar graph with the album on the x-axis and the Metacritic rating on the y-axis. Each bar is filled with a color inspired by the album cover, and an illustration of an outfit from that album is standing on top of each bar."}
+```{r era-bars, warning = FALSE, fig.asp = 0.8, fig.alt = "A bar graph with the album on the x-axis and the Metacritic rating on the y-axis. Each bar is filled with a color inspired by the album cover, and an illustration of an outfit from that album is standing on top of each bar."}
 ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
   geom_col(aes(fill = album_name), show.legend = FALSE) +
-  geom_album_outfits(aes(album = album_name), vjust = 0) +
+  geom_taylor_era(aes(album = album_name), vjust = 0) +
   scale_fill_albums() +
   scale_x_discrete(labels = NULL) +
   expand_limits(y = 115) +
@@ -204,24 +205,45 @@ ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
   theme_minimal()
 ```
 
-Second, `element_album_outfit()` replaces album names with outfits when used in `ggplot2::theme()`.
+Second, `element_taylor_era()` replaces album names with images when used in `ggplot2::theme()`.
 This works for axis labels and facet labels.
 
-```{r outfit-axis, warning = FALSE, fig.asp = 0.8, fig.alt = "A bar graph with the album on the x-axis and the Metacritic rating on the y-axis. Each bar is filled with a color inspired by the album cover. The names of the albums on the x-axis have been replaced by an illustration of an outfit from each album."}
+```{r era-axis, warning = FALSE, fig.asp = 0.8, fig.alt = "A bar graph with the album on the x-axis and the Metacritic rating on the y-axis. Each bar is filled with a color inspired by the album cover. The names of the albums on the x-axis have been replaced by an illustration of an outfit from each album."}
 ggplot(metacritic, aes(x = album_name, y = metacritic_score)) +
   geom_col(aes(fill = album_name), show.legend = FALSE) +
   scale_fill_albums() +
   labs(x = NULL, y = "Metacritic Rating") +
   theme_minimal() +
-  theme(axis.text.x.bottom = element_album_outfit(size = 1.5))
+  theme(axis.text.x.bottom = element_taylor_era(size = 1.5))
 ```
 
 As with the color scales, common alternatives for the album names will also work.
 
-Finally, `album_outfit()` returns the location of an image, so that outfits can be used outside of ggplot2.
-By default, this is a file that is installed with the package.
-Use `type = "url"` for the web address of a larger version, which is useful for HTML documents and tables.
+The images can also be used in tables made with [gt](https://gt.rstudio.com).
+Use `gt_taylor_era()` to replace the album names in a column with images.
+Here, we'll look at the three albums with the highest ratings from critics.
 
-```{r outfit-url}
-album_outfit(c("Lover", "TTPD"), type = "url")
+```{r era-table}
+library(gt)
+
+metacritic |>
+  slice_max(metacritic_score, n = 3) |>
+  mutate(era = album_name, .before = 1) |>
+  select(era, album_name, metacritic_score) |>
+  gt() |>
+  gt_taylor_era(columns = era) |>
+  cols_align("left", columns = album_name) |>
+  cols_label(
+    era = "",
+    album_name = "Album",
+    metacritic_score = "Metacritic Rating"
+  )
+```
+
+Finally, `taylor_era_image()` returns the location of an image, so that it can be used anywhere else.
+By default, this is a file that is installed with the package.
+Use `type = "url"` for the web address of a larger version, which is useful for HTML documents.
+
+```{r era-url}
+taylor_era_image(c("Lover", "TTPD"), type = "url")
 ```
