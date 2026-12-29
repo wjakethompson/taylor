@@ -18,9 +18,9 @@ table_images <- function(table) {
 
 expect_album_images <- function(table, album) {
   images <- table_images(table)
-  expect_length(images, length(album))
-  expect_identical(sub(".*alt=\"([^\"]*)\".*", "\\1", images), album)
-  expect_identical(
+  testthat::expect_length(images, length(album))
+  testthat::expect_identical(sub(".*alt=\"([^\"]*)\".*", "\\1", images), album)
+  testthat::expect_identical(
     sub(".*src=\"([^\"]*)\".*", "\\1", images),
     album_outfit(album, type = "url")
   )
