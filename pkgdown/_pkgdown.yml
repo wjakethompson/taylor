@@ -48,17 +48,17 @@ reference:
     For example usage, see `vignette("plotting")`.
   contents:
   - starts_with("scale_")
-- subtitle: "Album outfits"
+- subtitle: "Eras"
   desc: >
-    Add images of an outfit from each of Taylor Swift's albums to plots made
-    with ggplot2, either in place of points or as axis and facet labels, or to
-    tables made with gt.
+    Add an image that represents the era for each of Taylor Swift's albums to
+    plots made with ggplot2, either in place of points or as axis and facet
+    labels, or to tables made with gt.
     For example usage, see `vignette("plotting")`.
   contents:
-  - geom_album_outfits
-  - element_album_outfit
-  - gt_album_outfits
-  - album_outfit
+  - geom_taylor_era
+  - element_taylor_era
+  - gt_taylor_era
+  - taylor_era
 
 - title: Helpers
   contents:

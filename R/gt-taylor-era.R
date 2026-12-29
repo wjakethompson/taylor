@@ -1,7 +1,8 @@
-#' Add album outfits to a gt table
+#' Add Taylor Swift's eras to a gt table
 #'
 #' Replace the names of albums in a table made with
-#' [gt](https://gt.rstudio.com) with an image of an outfit from each album.
+#' [gt](https://gt.rstudio.com) with an image that represents the era for
+#' each album.
 #'
 #' @param gt_object A table created with [gt::gt()].
 #' @param columns The columns that contain the names of albums. Can be anything
@@ -17,7 +18,7 @@
 #'   `"url"` to link to larger versions that are hosted online.
 #'
 #' @details
-#' Names are matched to albums using the names accepted by [album_outfit()].
+#' Names are matched to albums using the names accepted by [taylor_era()].
 #' Text that does not match an album is not changed, with a warning. Missing
 #' values are also not changed. The name that is replaced is used as the
 #' alternative text for the image, so that the table is still accessible to
@@ -32,7 +33,7 @@
 #' saved as an image with [gt::gtsave()].
 #'
 #' @return An object of class `gt_tbl`.
-#' @seealso [geom_album_outfits()] and [element_album_outfit()] for adding the
+#' @seealso [geom_taylor_era()] and [element_taylor_era()] for adding the
 #'   images to a plot.
 #' @export
 #' @examplesIf rlang::is_installed("gt")
@@ -43,19 +44,19 @@
 #' )
 #'
 #' gt::gt(ratings) |>
-#'   gt_album_outfits(columns = album_name)
+#'   gt_taylor_era(columns = album_name)
 #'
 #' # use `locations` to replace names in other parts of the table
 #' gt::gt(ratings, rowname_col = "album_name") |>
-#'   gt_album_outfits(locations = gt::cells_stub(), height = 80)
-gt_album_outfits <- function(
+#'   gt_taylor_era(locations = gt::cells_stub(), height = 80)
+gt_taylor_era <- function(
   gt_object,
   columns,
   height = 60,
   locations = NULL,
   type = c("path", "url")
 ) {
-  rlang::check_installed("gt", "to add album outfits to a table.")
+  rlang::check_installed("gt", "to add images of each era to a table.")
   type <- rlang::arg_match(type)
 
   if (is.null(locations)) {
@@ -67,26 +68,31 @@ gt_album_outfits <- function(
   }
 
   for (location in locations) {
-    gt_object <- add_outfits(gt_object, location, height = height, type = type)
+    gt_object <- add_era_images(
+      gt_object,
+      location,
+      height = height,
+      type = type
+    )
   }
   gt_object
 }
 
-add_outfits <- function(gt_object, location, height, type) {
+add_era_images <- function(gt_object, location, height, type) {
   # `text_transform()` escapes any HTML that is added to column labels
   if (inherits(location, "cells_column_labels")) {
     return(gt::cols_label_with(
       gt_object,
       columns = !!location$columns,
-      fn = function(x) outfit_labels(x, height = height, type = type)[[1]]
+      fn = function(x) era_labels(x, height = height, type = type)[[1]]
     ))
   }
 
   # Labels for row groups are a list, and are escaped unless marked as HTML
   replace_names <- if (inherits(location, "cells_row_groups")) {
-    outfit_labels
+    era_labels
   } else {
-    outfit_html
+    era_html
   }
   gt::text_transform(
     gt_object,
@@ -96,19 +102,19 @@ add_outfits <- function(gt_object, location, height, type) {
 }
 
 # Replace album names with <img> tags
-outfit_html <- function(x, height, type) {
+era_html <- function(x, height, type) {
   # gt converts missing values to text
   album <- x
   album[album %in% "NA"] <- NA_character_
 
-  outfit <- album_outfit(album, type = type)
-  has_outfit <- !is.na(outfit)
+  era <- taylor_era(album, type = type)
+  has_image <- !is.na(era)
 
   add_image <- switch(type, path = gt::local_image, url = gt::web_image)
-  x[has_outfit] <- vapply(
-    which(has_outfit),
+  x[has_image] <- vapply(
+    which(has_image),
     function(i) {
-      image <- as.character(add_image(outfit[i], height = height))
+      image <- as.character(add_image(era[i], height = height))
       # Only album names have an image, so there is nothing to escape
       alt_text <- paste0("<img alt=\"", x[i], "\" ")
       sub("<img ", alt_text, image, fixed = TRUE)
@@ -119,9 +125,9 @@ outfit_html <- function(x, height, type) {
 }
 
 # Replace album names with a list of labels, where images are marked as HTML
-outfit_labels <- function(x, height, type) {
+era_labels <- function(x, height, type) {
   x <- as.character(unlist(x))
-  labels <- outfit_html(x, height = height, type = type)
+  labels <- era_html(x, height = height, type = type)
   is_image <- !is.na(x) & labels != x
   ifelse(is_image, lapply(labels, gt::html), as.list(labels))
 }

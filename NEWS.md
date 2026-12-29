@@ -10,14 +10,15 @@
   lyrics are converted to words with the english package (e.g., "22" becomes
   "twenty two").
 
-* New `geom_album_outfits()` and `element_album_outfit()` add images of an outfit
-  from each album to plots made with ggplot2. Use `geom_album_outfits()` to draw
-  outfits in place of points, and `element_album_outfit()` to use outfits as axis
-  or facet labels. The images can also be used outside of ggplot2 with
-  `album_outfit()`, which returns the file path or URL for an album's image.
+* New `geom_taylor_era()` and `element_taylor_era()` add an image that
+  represents the era for each album to plots made with ggplot2. Use
+  `geom_taylor_era()` to draw the images in place of points, and
+  `element_taylor_era()` to use the images as axis or facet labels. The images
+  can also be used outside of ggplot2 with `taylor_era()`, which returns the
+  file path or URL for an album's image.
 
-* New `gt_album_outfits()` replaces album names with outfits in tables made with
-  the gt package.
+* New `gt_taylor_era()` replaces album names with the same images in tables made
+  with the gt package.
 
 * taylor now requires ggplot2 4.0.0 or later.
 

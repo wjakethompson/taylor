@@ -1,13 +1,13 @@
-album_outfit_url <- paste0(
+taylor_era_url <- paste0(
   "https://raw.githubusercontent.com/wjakethompson/taylor/main/",
-  "data-raw/album-outfits/"
+  "data-raw/taylor-era/"
 )
 
-#' Outfit images for Taylor Swift's albums
+#' Images for each of Taylor Swift's eras
 #'
-#' Find the image of an outfit associated with each of Taylor Swift's albums.
-#' These are the images used by [geom_album_outfits()] and
-#' [element_album_outfit()]. Use `album_outfit()` to include the images
+#' Find an image that represents the era for each of Taylor Swift's albums.
+#' These are the images used by [geom_taylor_era()] and
+#' [element_taylor_era()]. Use `taylor_era()` to include the images
 #' elsewhere, such as in a table or an HTML document.
 #'
 #' @param album A vector of album names. Names are not case sensitive, and can
@@ -18,30 +18,30 @@ album_outfit_url <- paste0(
 #'   for the web address of a larger version of the same image.
 #'
 #' @details
-#' All images are illustrations with a transparent background and the same
-#' dimensions: 464 x 672 pixels for `type = "path"` and 927 x 1344 pixels for
-#' `type = "url"`.
+#' Each image is an illustration of an outfit from the era. All images have a
+#' transparent background and the same dimensions: 464 x 672 pixels for
+#' `type = "path"` and 927 x 1344 pixels for `type = "url"`.
 #'
 #' The images are unofficial, and are not affiliated with or endorsed by Taylor
 #' Swift.
 #'
 #' @return A character vector the same length as `album`. Albums that do not
 #'   have an image are `NA`, with a warning.
-#' @seealso [geom_album_outfits()] and [element_album_outfit()] for adding the
-#'   images to a plot, and [gt_album_outfits()] for adding them to a table.
+#' @seealso [geom_taylor_era()] and [element_taylor_era()] for adding the
+#'   images to a plot, and [gt_taylor_era()] for adding them to a table.
 #' @export
 #' @examples
-#' album_outfit("Lover")
+#' taylor_era("Lover")
 #'
-#' album_outfit(c("evermore", "TTPD", "Red (Taylor's Version)"), type = "url")
-album_outfit <- function(album, type = c("path", "url")) {
+#' taylor_era(c("evermore", "TTPD", "Red (Taylor's Version)"), type = "url")
+taylor_era <- function(album, type = c("path", "url")) {
   type <- rlang::arg_match(type)
 
   key <- match_album_key(album)
   missing_album <- unique(as.character(album)[is.na(key) & !is.na(album)])
   if (length(missing_album) > 0) {
     cli::cli_warn(c(
-      "No outfit image is available for {.val {missing_album}}.",
+      "No image is available for {.val {missing_album}}.",
       i = "See {.code album_levels} for available albums."
     ))
   }
@@ -55,10 +55,10 @@ album_outfit <- function(album, type = c("path", "url")) {
   location <- switch(
     type,
     path = file.path(
-      system.file("album-outfits", package = "taylor"),
+      system.file("taylor-era", package = "taylor"),
       file_name
     ),
-    url = paste0(album_outfit_url, file_name)
+    url = paste0(taylor_era_url, file_name)
   )
   location[is.na(key)] <- NA_character_
   location
