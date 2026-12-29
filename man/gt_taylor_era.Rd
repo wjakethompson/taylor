@@ -39,7 +39,7 @@ Replace the names of albums in a table made with
 each album.
 }
 \details{
-Names are matched to albums using the names accepted by \code{\link[=taylor_era]{taylor_era()}}.
+Names are matched to albums using the names accepted by \code{\link[=taylor_era_image]{taylor_era_image()}}.
 Text that does not match an album is not changed, with a warning. Missing
 values are also not changed. The name that is replaced is used as the
 alternative text for the image, so that the table is still accessible to
@@ -54,7 +54,6 @@ Images are only supported for HTML tables. This includes tables that are
 saved as an image with \code{\link[gt:gtsave]{gt::gtsave()}}.
 }
 \examples{
-\dontshow{if (rlang::is_installed("gt")) withAutoprint(\{ # examplesIf}
 ratings <- subset(
   taylor_albums,
   metacritic_score >= 85,
@@ -67,7 +66,6 @@ gt::gt(ratings) |>
 # use `locations` to replace names in other parts of the table
 gt::gt(ratings, rowname_col = "album_name") |>
   gt_taylor_era(locations = gt::cells_stub(), height = 80)
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=geom_taylor_era]{geom_taylor_era()}} and \code{\link[=element_taylor_era]{element_taylor_era()}} for adding the

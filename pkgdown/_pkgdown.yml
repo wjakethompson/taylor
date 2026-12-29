@@ -58,7 +58,7 @@ reference:
   - geom_taylor_era
   - element_taylor_era
   - gt_taylor_era
-  - taylor_era
+  - taylor_era_image
 
 - title: Helpers
   contents:

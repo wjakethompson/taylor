@@ -28,6 +28,7 @@ Imports:
     ggplot2 (>= 4.0.0),
     glue,
     grid,
+    gt,
     httr2,
     lifecycle,
     methods,
@@ -39,7 +40,6 @@ Imports:
     vctrs
 Suggests: 
     bookdown,
-    gt,
     knitr,
     patchwork,
     rmarkdown,

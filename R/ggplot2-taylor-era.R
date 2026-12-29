@@ -14,7 +14,7 @@
 #'
 #' * **`x`**: The x-coordinate.
 #' * **`y`**: The y-coordinate.
-#' * **`album`**: The album name. See [taylor_era()] for accepted names.
+#' * **`album`**: The album name. See [taylor_era_image()] for accepted names.
 #'   Albums without an image are not drawn, with a warning.
 #' * `height = 0.2`: The height of the image, as a proportion of the panel
 #'   height.
@@ -95,7 +95,7 @@ GeomTaylorEra <- ggplot2::ggproto(
     height = 0.2
   ),
   draw_panel = function(self, data, panel_params, coord, na.rm = FALSE) {
-    data$path <- taylor_era(data$album)
+    data$path <- taylor_era_image(data$album)
     data <- data[!is.na(data$path), , drop = FALSE]
 
     ggplot2::ggproto_parent(ggpath::GeomFromPath, self)$draw_panel(
@@ -117,8 +117,9 @@ GeomTaylorEra <- ggplot2::ggproto(
 #' @inheritParams ggpath::element_path
 #'
 #' @details
-#' Labels are matched to albums using the names accepted by [taylor_era()].
-#' Labels that do not match an album are left blank, with a warning.
+#' Labels are matched to albums using the names accepted by
+#' [taylor_era_image()]. Labels that do not match an album are left blank, with
+#' a warning.
 #'
 #' For the axes, `size` is the height of the images on the x-axis, and the width
 #' of the images on the y-axis. The images are about 1.4 times as tall as they
@@ -186,7 +187,7 @@ S7::method(element_grob, element_taylor_era) <- function(
   }
 
   # ggpath draws an empty grob for `NULL` paths
-  paths <- lapply(taylor_era(label), function(path) {
+  paths <- lapply(taylor_era_image(label), function(path) {
     if (is.na(path)) NULL else path
   })
 

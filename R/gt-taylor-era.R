@@ -18,7 +18,7 @@
 #'   `"url"` to link to larger versions that are hosted online.
 #'
 #' @details
-#' Names are matched to albums using the names accepted by [taylor_era()].
+#' Names are matched to albums using the names accepted by [taylor_era_image()].
 #' Text that does not match an album is not changed, with a warning. Missing
 #' values are also not changed. The name that is replaced is used as the
 #' alternative text for the image, so that the table is still accessible to
@@ -36,7 +36,7 @@
 #' @seealso [geom_taylor_era()] and [element_taylor_era()] for adding the
 #'   images to a plot.
 #' @export
-#' @examplesIf rlang::is_installed("gt")
+#' @examples
 #' ratings <- subset(
 #'   taylor_albums,
 #'   metacritic_score >= 85,
@@ -56,7 +56,6 @@ gt_taylor_era <- function(
   locations = NULL,
   type = c("path", "url")
 ) {
-  rlang::check_installed("gt", "to add images of each era to a table.")
   type <- rlang::arg_match(type)
 
   if (is.null(locations)) {
@@ -107,7 +106,7 @@ era_html <- function(x, height, type) {
   album <- x
   album[album %in% "NA"] <- NA_character_
 
-  era <- taylor_era(album, type = type)
+  era <- taylor_era_image(album, type = type)
   has_image <- !is.na(era)
 
   add_image <- switch(type, path = gt::local_image, url = gt::web_image)

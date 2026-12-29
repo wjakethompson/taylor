@@ -240,10 +240,10 @@ metacritic |>
   )
 ```
 
-Finally, `taylor_era()` returns the location of an image, so that it can be used anywhere else.
+Finally, `taylor_era_image()` returns the location of an image, so that it can be used anywhere else.
 By default, this is a file that is installed with the package.
 Use `type = "url"` for the web address of a larger version, which is useful for HTML documents.
 
 ```{r era-url}
-taylor_era(c("Lover", "TTPD"), type = "url")
+taylor_era_image(c("Lover", "TTPD"), type = "url")
 ```

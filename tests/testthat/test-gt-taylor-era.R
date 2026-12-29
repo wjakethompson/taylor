@@ -1,5 +1,3 @@
-skip_if_not_installed("gt")
-
 album_data <- data.frame(
   era = c("Pop", "Pop", "Country"),
   album = c("Lover", "1989 (Taylor's Version)", "TTPD"),
@@ -22,7 +20,7 @@ expect_album_images <- function(table, album) {
   testthat::expect_identical(sub(".*alt=\"([^\"]*)\".*", "\\1", images), album)
   testthat::expect_identical(
     sub(".*src=\"([^\"]*)\".*", "\\1", images),
-    taylor_era(album, type = "url")
+    taylor_era_image(album, type = "url")
   )
 }
 

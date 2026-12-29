@@ -14,8 +14,8 @@
   represents the era for each album to plots made with ggplot2. Use
   `geom_taylor_era()` to draw the images in place of points, and
   `element_taylor_era()` to use the images as axis or facet labels. The images
-  can also be used outside of ggplot2 with `taylor_era()`, which returns the
-  file path or URL for an album's image.
+  can also be used outside of ggplot2 with `taylor_era_image()`, which returns
+  the file path or URL for an album's image.
 
 * New `gt_taylor_era()` replaces album names with the same images in tables made
   with the gt package.

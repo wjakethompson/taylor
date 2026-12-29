@@ -7,7 +7,7 @@ taylor_era_url <- paste0(
 #'
 #' Find an image that represents the era for each of Taylor Swift's albums.
 #' These are the images used by [geom_taylor_era()] and
-#' [element_taylor_era()]. Use `taylor_era()` to include the images
+#' [element_taylor_era()]. Use `taylor_era_image()` to include the images
 #' elsewhere, such as in a table or an HTML document.
 #'
 #' @param album A vector of album names. Names are not case sensitive, and can
@@ -31,10 +31,13 @@ taylor_era_url <- paste0(
 #'   images to a plot, and [gt_taylor_era()] for adding them to a table.
 #' @export
 #' @examples
-#' taylor_era("Lover")
+#' taylor_era_image("Lover")
 #'
-#' taylor_era(c("evermore", "TTPD", "Red (Taylor's Version)"), type = "url")
-taylor_era <- function(album, type = c("path", "url")) {
+#' taylor_era_image(
+#'   c("evermore", "TTPD", "Red (Taylor's Version)"),
+#'   type = "url"
+#' )
+taylor_era_image <- function(album, type = c("path", "url")) {
   type <- rlang::arg_match(type)
 
   key <- match_album_key(album)

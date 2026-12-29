@@ -98,7 +98,7 @@ aesthetics are in bold.
 \itemize{
 \item \strong{\code{x}}: The x-coordinate.
 \item \strong{\code{y}}: The y-coordinate.
-\item \strong{\code{album}}: The album name. See \code{\link[=taylor_era]{taylor_era()}} for accepted names.
+\item \strong{\code{album}}: The album name. See \code{\link[=taylor_era_image]{taylor_era_image()}} for accepted names.
 Albums without an image are not drawn, with a warning.
 \item \code{height = 0.2}: The height of the image, as a proportion of the panel
 height.

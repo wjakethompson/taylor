@@ -20,7 +20,7 @@ drawn_albums <- function(layer_grob) {
 
 era_raster <- function(album) {
   withr::local_pdf(NULL)
-  path <- taylor_era(album)
+  path <- taylor_era_image(album)
   drawn_albums(
     layer_grob(
       ggplot(data.frame(path = path)) +
@@ -45,14 +45,14 @@ test_that("there is one image for each album", {
   images <- list.files(system.file("taylor-era", package = "taylor"))
   expect_setequal(images, paste0(names(album_compare), ".png"))
 
-  paths <- taylor_era(album_levels)
+  paths <- taylor_era_image(album_levels)
   expect_true(all(file.exists(paths)))
   expect_identical(basename(paths), paste0(names(album_compare), ".png"))
 })
 
 test_that("images all have the same dimensions", {
   # width and height are bytes 17-24 of a png file
-  dims <- lapply(taylor_era(album_levels), function(path) {
+  dims <- lapply(taylor_era_image(album_levels), function(path) {
     readBin(path, "raw", n = 24)[17:24]
   })
   expect_length(unique(dims), 1)
@@ -76,20 +76,22 @@ test_that("albums are matched for all name variations", {
   expect_identical(match_album_key(c("sour", NA)), rep(NA_character_, 2))
 })
 
-test_that("taylor_era() returns urls", {
+test_that("taylor_era_image() returns urls", {
   expect_identical(
-    taylor_era(c("Lover", "1989 TV"), type = "url"),
+    taylor_era_image(c("Lover", "1989 TV"), type = "url"),
     paste0(taylor_era_url, c("lover.png", "1989_tv.png"))
   )
-  expect_error(taylor_era("Lover", type = "svg"), "must be one of")
+  expect_error(taylor_era_image("Lover", type = "svg"), "must be one of")
 })
 
-test_that("taylor_era() warns for albums without an image", {
-  expect_snapshot(res <- taylor_era(c("Lover", "sour", "GUTS", "sour", NA)))
+test_that("taylor_era_image() warns for albums without an image", {
+  expect_snapshot(
+    res <- taylor_era_image(c("Lover", "sour", "GUTS", "sour", NA))
+  )
   expect_identical(is.na(res), c(FALSE, TRUE, TRUE, TRUE, TRUE))
 
-  expect_no_warning(expect_identical(taylor_era(NA), NA_character_))
-  expect_identical(taylor_era(character()), character())
+  expect_no_warning(expect_identical(taylor_era_image(NA), NA_character_))
+  expect_identical(taylor_era_image(character()), character())
 })
 
 # Geom -------------------------------------------------------------------------

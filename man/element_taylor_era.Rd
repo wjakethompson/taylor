@@ -47,8 +47,9 @@ that \code{\link[ggplot2:element_text]{ggplot2::element_text()}} can be used, su
 labels.
 }
 \details{
-Labels are matched to albums using the names accepted by \code{\link[=taylor_era]{taylor_era()}}.
-Labels that do not match an album are left blank, with a warning.
+Labels are matched to albums using the names accepted by
+\code{\link[=taylor_era_image]{taylor_era_image()}}. Labels that do not match an album are left blank, with
+a warning.
 
 For the axes, \code{size} is the height of the images on the x-axis, and the width
 of the images on the y-axis. The images are about 1.4 times as tall as they
