@@ -17,18 +17,23 @@
   “twenty two”).
 
 - New
-  [`geom_album_outfits()`](https://taylor.wjakethompson.com/dev/reference/geom_album_outfits.md)
+  [`geom_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/geom_taylor_era.md)
   and
-  [`element_album_outfit()`](https://taylor.wjakethompson.com/dev/reference/element_album_outfit.md)
-  add images of an outfit from each album to plots made with ggplot2.
-  Use
-  [`geom_album_outfits()`](https://taylor.wjakethompson.com/dev/reference/geom_album_outfits.md)
-  to draw outfits in place of points, and
-  [`element_album_outfit()`](https://taylor.wjakethompson.com/dev/reference/element_album_outfit.md)
-  to use outfits as axis or facet labels. The images can also be used
+  [`element_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/element_taylor_era.md)
+  add an image that represents the era for each album to plots made with
+  ggplot2. Use
+  [`geom_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/geom_taylor_era.md)
+  to draw the images in place of points, and
+  [`element_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/element_taylor_era.md)
+  to use the images as axis or facet labels. The images can also be used
   outside of ggplot2 with
-  [`album_outfit()`](https://taylor.wjakethompson.com/dev/reference/album_outfit.md),
+  [`taylor_era_image()`](https://taylor.wjakethompson.com/dev/reference/taylor_era_image.md),
   which returns the file path or URL for an album’s image.
+
+- New
+  [`gt_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/gt_taylor_era.md)
+  replaces album names with the same images in tables made with the gt
+  package.
 
 - taylor now requires ggplot2 4.0.0 or later.
 

@@ -50,19 +50,19 @@ plot objects. For example usage, see
   [`scale_fill_taylor_b()`](https://taylor.wjakethompson.com/dev/reference/scale_taylor.md)
   : Taylor Swift colour scales based on album cover palettes
 
-### ggplot2 images
+### Eras
 
-Add images of an outfit from each of Taylor Swift’s albums to plots made
-with ggplot2, either in place of points or as axis and facet labels. For
-example usage, see
+Add an image that represents the era for each of Taylor Swift’s albums
+to plots made with ggplot2, either in place of points or as axis and
+facet labels, or to tables made with gt. For example usage, see
 [`vignette("plotting")`](https://taylor.wjakethompson.com/dev/articles/plotting.md).
 
-- [`geom_album_outfits()`](https://taylor.wjakethompson.com/dev/reference/geom_album_outfits.md)
-  : Plot album outfits
-- [`element_album_outfit()`](https://taylor.wjakethompson.com/dev/reference/element_album_outfit.md)
-  : Use album outfits as plot labels
-- [`album_outfit()`](https://taylor.wjakethompson.com/dev/reference/album_outfit.md)
-  : Outfit images for Taylor Swift's albums
+- [`geom_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/geom_taylor_era.md)
+  : Plot Taylor Swift's eras
+- [`element_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/element_taylor_era.md)
+  : Use Taylor Swift's eras as plot labels
+- [`gt_taylor_era()`](https://taylor.wjakethompson.com/dev/reference/gt_taylor_era.md)
+  : Add Taylor Swift's eras to a gt table
 
 ## Helpers
 
